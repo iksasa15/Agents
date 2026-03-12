@@ -6,6 +6,7 @@ Optionally refines the user's query before searching.
 
 import json
 import os
+from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
@@ -14,8 +15,9 @@ from langchain.tools import tool
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage
 
-# Load environment variables from .env
-load_dotenv(override=True)
+# Load .env from the same folder as this file (works when run from any cwd)
+_env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(_env_path, override=True)
 
 # ---------------------------------------------------------------------------
 # 1. Tools
